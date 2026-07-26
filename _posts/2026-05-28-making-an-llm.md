@@ -118,23 +118,35 @@ Here is an example of a conversation where I ask qt about pizza.
 
 ![](./assets/img/llm/qt_conversation.gif)
 
-## Visualization
+## Visualizations
 
 Here is an example of animating qt's internal thoughts for generating the next word. I take the 2-dimensional PCA of qt's 2048-dimensional token embeddings, and connect the individual points for each token with a line to indicate sentence order. When sending the tokens to qt, I change the points to the color red, and take the same PCA transform of the internal activations for each half layer (attention and feed forward). I then show the final token turns out to be closest to the answer, "breakfast".
 
 ![](./assets/img/llm/qt_animated.gif)
 
+I also took a UMAP of qt's word embeddings, which can be found below
+
+![](./assets/img/llm/qt_word_embeddings_umap.png)
+
+Pretty.
+
+## Cost
+
+This project's cost is reflected in my monthly electric bill. My cost per day went up \\$3.80, which means qt cost about \\$60.80 to make.
+
+![](./assets/img/llm/cost.png)
+
 ## If I were to do it again...
 
 Perefection is the enemy of good. But I did learn some things. If I were to do it again, I would:
 
-- Use the 400B [ClimbMix](https://research.nvidia.com/labs/lpr/climb/) dataset for more varied, high quality data.
-- Try [token superposition pretraining](https://nousresearch.com/token-superposition) to drasically speed up pretraining.
 - Rent a GPU cluster (I'm not waiting 15 days again).
-- Make the vocab size slightly larger, to make a squatter 1B model (and therefore faster inference).
+- Try [token superposition pretraining](https://nousresearch.com/token-superposition) to drasically speed up pretraining.
+- Make the vocab size slightly larger, to make a squatter model (and therefore faster inference).
 - Track bit-per-byte as opposed to cross entropy for pretraining for a more standard performance metric.
-- Implement beam search.
-- Possibly add emojis to vocab, just for fun 🫠.
+- Use the 400B [ClimbMix](https://research.nvidia.com/labs/lpr/climb/) dataset for more varied, high quality data.
+- Implement beam search for higher quality generations.
+- (Alternating) sliding window attention.
 - Scaling! More parameters! More layers! More data!
 
 Thank you for reading!

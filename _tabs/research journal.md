@@ -311,7 +311,7 @@ Neural networks are loosely (loosely) based on the brain. What about algorithms 
 
 - ✔️ [A Brain-like Synergistic Core in LLMs Drives Behaviour and Learning](https://arxiv.org/abs/2601.06851) (2026)
 
-An information-theoretic approach to understanding which components of an LLM are active for high-level general reasoning, like in math. It finds that the most synergistic components of an LLM (among attention heads) are in the middle of the network, where the beginning and ends do the housekeeping of basic feature recognition and de/tokenization.
+An information-theoretic approach to understanding which components of an LLM are active for high-level general reasoning, like in math. It finds that the most synergistic components of an LLM (among attention heads) are in the middle of the network, where the beginning and ends do the housekeeping of basic feature recognition and de/tokenization. This is closely related to [David Ng's model surgery blog post](https://dnhkng.github.io/posts/rys/). Also David and I use the same website template!
 
 - [A Survey on Brain-Inspired Deep Learning via Predictive Coding](https://arxiv.org/pdf/2308.07870) (2025) *TO READ*
 
@@ -326,6 +326,10 @@ Wait what is the program I made doing?
 - ✔️ [In-context Learning and Induction Heads](https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html) (2022)
 
 In-context learning is the most important emergent phenomena in AI I know of. Discovering its internal mechanisms in extremely thorough detail is facinating and critical. I also like their definition of in-context learning simply as a significant decrease in loss at a later token in the context compared to an earlier one (the 50-th token compared to the 500-th token in the post). One of my favorite graphs in this post is the drop in this "score" during training.
+
+- ✔️ [Out-of-distribution generalization via composition: a lens through induction heads in Transformers](https://arxiv.org/abs/2408.09503) (2024)
+
+A follow up to the above paper. It goes into more of the same, showing the rapid generalization attention only models exhibit on toy in-context learning tasks. They provide a description of what the transformer figures out how to do in this rapid generalization period.
 
 - [Stochastic Neighbor Embedding](https://proceedings.neurips.cc/paper_files/paper/2002/file/6150ccc6069bea6b5716254057a194ef-Paper.pdf) (2002) *TO READ*
 

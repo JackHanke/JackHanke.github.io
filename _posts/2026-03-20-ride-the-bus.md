@@ -9,7 +9,7 @@ image:
   path: assets/img/ridethebus/ridethebus.webp
 ---
 
-| [GitHub Repo](https://github.com/JackHanke/ridethebus) 👾 | **Scope:** ⭐⭐⭐ | 🚧 Under Construction 🚧 |
+| [GitHub Repo](https://github.com/JackHanke/ridethebus) 👾 | **Scope:** ⭐⭐⭐ |
 
 *Ride the Bus* is a game played with a group of friends around a deck of cards. This post focused on *Phase II* of the game.
 
@@ -81,7 +81,7 @@ Next notice that within this half-triangle we have $f(n,k)-f(n,k+1) = f(n-1,k)$.
 
 $\begin{equation}f(n,k) = f(n,k-1)-f(n-1,k-1),\end{equation}$
 
-for $0 \leq k \leq \lfloor\frac{n}{2}\rfloor-1$. For example, we can compute $f(7,1)$ another way. We know that $f(7,0)=1519$ is the sum of the previous row, and we know $f(n,1)$ is the sum of the previous row, excluding $286$. So we have $f(7,1) = 1519-286$. 
+for $0 < k \leq \lfloor\frac{n}{2}\rfloor-1$. For example, we can compute $f(7,1)$ another way. We know that $f(7,0)=1519$ is the sum of the previous row, and we know $f(n,1)$ is the sum of the previous row, excluding $286$. So we have $f(7,1) = 1519-286$. 
 
 We use Equation (3) to rewrite Equation (2). We know that we can write for any $n>1$ that $f(n,1) = f(n,0)-f(n-1,0)$, by the same argument. For $f(n,2)$, we have 
 
@@ -105,31 +105,35 @@ $$\sum_{i=0}^{\lfloor\frac{n}{2}\rfloor-1} (-1)^{i} a_{n-1-i} \binom{\lfloor\fra
 
 Setting $i+1 \to i$ gives that
 
-$\begin{equation}a_n = 2\sum_{i=1}^{\lfloor \frac{n}{2} \rfloor} (-1)^{i+1} \binom{\lfloor \frac{n}{2} \rfloor}{i} a_{n-i} + \frac{1}{2}f(n-1,0) \mathbb{I}_{\text{odd } n \geq 3}\end{equation}$
+$$a_n = \frac{1}{2}f(n-1, 0) \mathbb{I}_{\text{odd } n > 1} - 2\sum_{i=1}^{\lfloor \frac{n}{2} \rfloor} (-1)^{i} \binom{\lfloor \frac{n}{2} \rfloor}{i} a_{n-i}.$$
 
 This is a pretty neat formula, and a lot faster to compute than the original $f$!
 
 ## Extensions
 
-We can extend Haugland's function $f$ to to the number of $n$-card games with $k$ cards less than the current card in the deck that end at move $j$. This function, which we call $g(n, k, j)$, is defined as
+We can extend Haugland's function $f$ to the number of $n$-card games with $k$ cards less than the current card in the deck that end at move $j$. To do this, define the function $g$ such that
 
-$$g(n, k, j) = \begin{cases} ? & \text{ for } j = 0 \\ \text{max}\left(\sum_{i=0}^{k-1} g(n - 1, i, j-1), \sum_{i=k}^{n-1} g(n - 1, i, j-1) \right) & \text{ else.} \end{cases}$$
+$$g(n, k, j) = \begin{cases} n! & \text{ for } j = 0 \\ \text{max}\left(\sum_{i=0}^{k-1} g(n - 1, i, j-1), \sum_{i=k}^{n-1} g(n - 1, i, j-1) \right) & \text{ else.} \end{cases}$$
 
-Clearly we have $g(n, k, n) = f(n,k)$. We have an analog to Equation (2),
+where $g(n,k,j)$ represents the number of $n$-card games with $k$ cards less than the current card in the deck that *make it* $j$ moves into the game. Let $c_{n,j} = g(n,0,j)$. Also let $b_{n,j}$ be the number of $n$-card games that end at move $j$. We then have that $b_{n,j} = c_{n,j} - c_{n,j+1}$.
 
-$\begin{equation} g(n,0,j) = 2\sum_{k=0}^{\lfloor\frac{n}{2}\rfloor-1}g(n-1,k,j-1) + \frac{1}{2}g(n-1,0,j-1)\mathbb{I}_{\text{odd } n \geq 3}, \end{equation}$
+We similarly seek to find an eqivalent function to $g$ that does not depend on $k$. Our function $g$ has an analog to Equation (2), namely
 
-as well as to Equation (3),
+$\begin{equation} g(n,0,j) = 2\sum_{k=0}^{\lfloor\frac{n}{2}\rfloor-1}g(n-1,k,j-1) + \frac{1}{2}g(n-1,0,j-1)\mathbb{I}_{\text{odd } n \geq 3}.\end{equation}$
+
+Similarly, the analog for Equation (3) is
 
 $\begin{equation} g(n,k,j) = g(n,k-1,j) - g(n-1,k-1,j-1), \end{equation}$
 
-for $0 \leq k < \lfloor \frac{n}{2} \rfloor$ and $j > 0$. Similarly to the goal for Haugland's $f$, we want to write $g(n,k,j)$ in terms of $(g,0,j)$. To get an analog to Equation (4), 
+for $0 < k < \lfloor \frac{n}{2} \rfloor$ and $j > 0$. We can also get an analog to Equation (4), namely for $j,k>0$
 
-**TODO review above**
+$$g(n,k,j) = \sum_{i=0}^{j-1} (-1)^{i} \binom{k}{i} g(n-i,0,j-i) + (-1)^{j} \sum_{i=0}^{k-j}\binom{j-1+i}{j-1}g(n-j,k-j-i,0).$$
 
-$$g(n,k,j) = \sum_{i=0}^{j-1} (-1)^{i} \binom{k}{i} g(n-i,0,j-i) + (-1)^{j} \sum_{i=0}^{j-1}\binom{k-1-i}{j-1}g(n-j,i,0)$$
+These can be combined to recover an amazingly simple equation. For $j = 0$ or $j = 1$, $c_{n,j} = n!$, and otherwise 
 
-**TODO review above**
+$$c_{n,j} = \frac{1}{2}c_{n-1,j-1}\mathbb{I}_{\text{odd } n > 1} - 2\sum_{i=1}^{j}(-1)^{i}\binom{\lfloor \frac{n}{2} \rfloor}{i}c_{n-i,j-i}.$$
+
+I could not be happier with how simple this formula is. If you are interested in me writing more of my work, please let me know!
 
 Finally, an interesting identity is
 

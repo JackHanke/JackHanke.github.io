@@ -13,7 +13,7 @@ I collect quotes. Here are some of my faves!
 
 <p style="text-align:right;"><i> Antoine de Saint-Exupéry </i></p>
 
-This was my high school yearbook quote. I try to live by these words.
+More than anything else, these words.
 
 ---
 
