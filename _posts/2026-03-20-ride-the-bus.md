@@ -9,7 +9,7 @@ image:
   path: assets/img/ridethebus/ridethebus.webp
 ---
 
-| [GitHub Repo](https://github.com/JackHanke/ridethebus) 👾 | **Scope:** ⭐⭐⭐ |
+| [GitHub Repo](https://github.com/JackHanke/ridethebus) 👾 | **Scope:** ⭐⭐⭐ | 🚧 Under Construction 🚧 |
 
 *Ride the Bus* is a game played with a group of friends around a deck of cards. This post focused on *Phase II* of the game.
 
@@ -105,7 +105,7 @@ $$\sum_{i=0}^{\lfloor\frac{n}{2}\rfloor-1} (-1)^{i} a_{n-1-i} \binom{\lfloor\fra
 
 Setting $i+1 \to i$ gives that
 
-$$a_n = \frac{1}{2}f(n-1, 0) \mathbb{I}_{\text{odd } n > 1} - 2\sum_{i=1}^{\lfloor \frac{n}{2} \rfloor} (-1)^{i} \binom{\lfloor \frac{n}{2} \rfloor}{i} a_{n-i}.$$
+$$a_n = \frac{1}{2}a_{n-1} \mathbb{I}_{\text{odd } n > 1} - 2\sum_{i=1}^{\lfloor \frac{n}{2} \rfloor} (-1)^{i} \binom{\lfloor \frac{n}{2} \rfloor}{i} a_{n-i}.$$
 
 This is a pretty neat formula, and a lot faster to compute than the original $f$!
 

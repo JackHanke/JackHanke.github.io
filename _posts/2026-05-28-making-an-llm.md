@@ -84,7 +84,7 @@ Zooming in on the last 15k iterations...
 
 The massive spike is from when I lost power, which ended up flushing the optimizer's state and hurting performance for a bit before recovering. One can also see how the tail end of WSD leads to performance gains at the very end of pretraining.
 
-I made a quick hacky (greddy) decoder to test out generation of the pretrained model. Since there were no `[EOS]` tokens in pretraining, I decided to truncate generation at 64 tokens. I was very happy to see the following generation pop out.
+I made a quick hacky (greedy) decoder to test out generation of the pretrained model. Since there were no `[EOS]` tokens in pretraining, I decided to truncate generation at 64 tokens. I was very happy to see the following generation pop out.
 
 ```
 [BOS] my name is jack hanke. i like to make programs. what is my name?

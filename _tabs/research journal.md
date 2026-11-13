@@ -30,7 +30,7 @@ This is the foundational text in reinforcement learning. It is the best possible
 
 Modern deep learning does have its superstars.
 
-- ✔️ [Auto-Encoding Variational Bayes](https://arxiv.org/pdf/1312.6114) (2013)
+- ✔️ [Auto-Encoding Variational Bayes](https://arxiv.org/abs/1312.6114) (2013)
 
 This work introduces variational autoencoders, or VAEs. I love VAEs. From a mathematical sense, they seem so... right. When I programmed one from scratch, I had to sit down and compute the gradients from scratch. That was a pain, but seeing it to work was very rewarding.
 
@@ -56,7 +56,7 @@ This is a comprehensive survey of the creation of a large language model. I didn
 
 This paper is an observation that providing example chains of thought in the prompt can yield better reasoning for few-shot prompted LLMs. For example, typing out a thought process for a math problem in a prompt improved performance on a follow up math problem. It's hard to understate how influential this paper was. Unhobbling large language models by providing a chain of thought pushed the field into test-time scaling. Now every real LLM is a reasoning model. 
 
-- ✔️ [Why do LLMs attend to the first token?](https://arxiv.org/pdf/2504.02732) (2025)
+- ✔️ [Why do LLMs attend to the first token?](https://arxiv.org/abs/2504.02732) (2025)
 
 This paper studies the phenomena where trained language models often allocate a significant amount of attention to the first token in the sequence. They provide reasoning as to why this might be, and why it is useful for an LLM to do this. These results give me the suspicion that there is a better than the transformer. If it's just throwing most of the attention into the first token, it seems very... hacky. I want to give this some more thought, maybe there is something better just around the corner!
 
@@ -72,37 +72,9 @@ Position encodings confuse me. I know this is the modern solution for encoding p
 
 I reread the RoPE paper ahead of reading this. I really appreciated the discussion on length extrapolation, I feel like some reference to that in the RoPE paper would have helped my understanding. This is a clear improvement on RoPE, and I will use it going forward.
 
----
+- ✔️ [The Impact of Positional Encoding on Length Generalization in Transformers](https://arxiv.org/abs/2305.19466) (2023)
 
-## Vision
-
-Oops all Transformers.
-
-- [An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale](https://arxiv.org/abs/2010.11929) (2020) *TO READ*
-
-- [Rethinking and Improving Relative Position Encoding for Vision Transformer](https://arxiv.org/abs/2107.14222) (2021) *TO READ*
-
-- [DeepNet: Scaling Transformers to 1,000 Layers](https://arxiv.org/abs/2203.00555) (2022) *TO READ*
-
----
-
-## Image Generation
-
-Image generation is just the coolest. Computers can draw!
-
-- [Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/abs/2103.00020) (2021) *TO READ*
-
-- [Denoising Diffusion Implicit Models](https://arxiv.org/abs/2010.02502) (2020) *TO READ*
-
-- [Classifier-Free Diffusion Guidance](https://arxiv.org/abs/2207.12598) (2022) *TO READ*
-
-- [Score-Based Generative Modeling through Stochastic Differential Equations](https://arxiv.org/abs/2011.13456) (2021) *TO READ*
-
-- [Hierarchical Text-Conditional Image Generation with CLIP Latents](https://cdn.openai.com/papers/dall-e-2.pdf) (2022) *TO READ*
-
-- [Scalable Diffusion Models with Transformers](https://arxiv.org/abs/2212.09748) (2023) *TO READ*
-
-- [Flow Matching for Generative Modeling](https://arxiv.org/abs/2210.02747) (2023) *TO READ*
+Wait, we don't need position encodings? I am constantly amazed at how competent neural nets can be, and this is one of those papers that does just that. I chose qt to be 3/4 NoPE, 1/4 ALiBi for position encodings.
 
 ---
 
@@ -160,6 +132,10 @@ This paper is a precursor to the scaling laws paper, where it studies the optima
 
 This paper details the empirical trends of training large language models, with a focus on a fixed compute budget. It sets out to answer questions like how big of a model should I have, how much data should I have, and how big of a batch should I have for some fixed amount of time on a GPU cluster. One of the most impressive things in all of machine learning is OpenAI predicting the final performance of GPT-4, which trained for months. This paper was critical when my friend Dan and I created our own language model. 
 
+- ✔️ [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556) (2022)
+
+The actual scaling laws paper. I used these to determine qt 1B should be trained on about 20B tokens.
+
 - ✔️ [How much do language models memorize?](https://export.arxiv.org/abs/2505.24832) (2025)
 
 This paper studies how well large language models generalize with increasing scale. They show that GPT models memorize until their capacity is reached, at which point understanding of the true data-generation process begins. The interlinking of double descent, scaling laws, and model capacity was fascinating, and the first page plots perfectly conveyed the results of the paper.
@@ -168,7 +144,7 @@ This paper studies how well large language models generalize with increasing sca
 
 This paper discusses the phenomena where significant improvements in test loss can come rapidly, long after training loss has bottomed out. This rapid decrease in test loss is called grokking. The cause of grokking was deeply studied in a [blogpost by Neel Nanda](https://www.alignmentforum.org/posts/N6WM6hs7RQMKDhYjB/a-mechanistic-interpretability-analysis-of-grokking), where he determined the underlying algorithm learned by a transformer to do mod $113$ arithmetic. He showed that grokking is affected by how much data is available to train on compared with the total dataset (in this case $113^2$ datapoints), among other results.  Nowadays the word grok is ruined, but it was nice while it lasted.
 
-- ✔️ [Deep Reinforcement Learning with Double Q-learning](https://arxiv.org/pdf/1509.06461) (2015) 
+- ✔️ [Deep Reinforcement Learning with Double Q-learning](https://arxiv.org/abs/1509.06461) (2015) 
 
 This paper introduces a modification to deep Q-learning towards double Q-learning that improves performance on Atari. The idea is to have a time-lagged version of the online policy predict the value of the action in the update equation, while the online policy is used to select actions. This acts to decouple the choice of estimating Q values and selecting actions (in the style of double Q-learning), but without splitting training among two networks as traditional double Q-learning would imply.
 
@@ -192,13 +168,30 @@ This paper claims SGD-derived representations are messy, and propose this is a k
 
 I read this paper when looking into training contrastive vision encoder details.
 
+- ✔️ [Efficient Pre-training with Token Superposition](https://nousresearch.com/token-superposition)(2026)
+
+One of the most exciting papers I have ever read. I actually can't wait to try this on qt 2B.
+
+- ✔️ [There Will Be a Scientific Theory of Deep Learning](https://arxiv.org/abs/2604.21691) (2026)
+
+This was a very motivating work that is in the specific corner of the ML world that I enjoy the most. I look forward to the advancements in this area especially!
+
+- ✔️ [Self-Distilled Reasoner: On-Policy Self-Distillation for Large Language Models](https://arxiv.org/abs/2601.18734)(2026)
+- ✔️ [Self-Distillation Enables Continual Learning](https://arxiv.org/abs/2601.19897)(2026)
+
+I'm grouping these two papers together because they are essentially the same idea, but explore how it affects reasoning (in the former) and continual learning (in the latter). Amazingly, it works great for both. Using ICL to improve on these abilities, especially CL, seems like a very promising step forward. I would love to see some more work in this line of reasearch.
+
+- ✔️ [The Super Weight in Large Language Models](https://arxiv.org/abs/2411.07191) (2025)
+
+LLMs have random large weights that are really important to operations. Weird!
+
 - [Why language models hallucinate](https://arxiv.org/abs/2509.04664) (2025) *TO READ*
 
 - [In-context Learning and Induction Heads](https://arxiv.org/abs/2209.11895) (2022) *TO READ*
 
 - [Nested Learning: The Illusion of Deep Learning Architectures](https://abehrouz.github.io/files/NL.pdf) (2025) *TO READ*
 
-- [Superposition Yields Robust Neural Scaling](https://arxiv.org/pdf/2505.10465) (2025) *TO READ*
+- [Superposition Yields Robust Neural Scaling](https://arxiv.org/abs/2505.10465) (2025) *TO READ*
 
 ---
 
@@ -222,7 +215,7 @@ This paper introduces the Adam optimizer, a variant of SGD that computes estimat
 
 This paper introduces a technique to remedy a problem in training deep neural networks called internal covariance shift, which is the distribution of each layer's input changes during training. This technique, called batch normalization, normalizes each element of each layer activation using estimates of the mean and variances computed over the minibatch. It then adds two learnable parameters to linearly scale each normalized activation. This is another favorite paper of mine. I love how dramatic the improvement is for how simple the solution is. A paper that makes you go: why didn't I think of that?
 
-- ✔️ [Layer Normalization](https://arxiv.org/pdf/1607.06450) (2016)
+- ✔️ [Layer Normalization](https://arxiv.org/abs/1607.06450) (2016)
 
 This paper is a followup to the Batch Normalization paper. Batch normalization, though effective, does slow down for large batch sizes. Layer normalization instead normalizes each element of each layer activation using the same estimate of the mean and variance over the hidden layers of the network, but has different normalization across the batch. This allows for normalization with a batch size of one.
 
@@ -258,7 +251,7 @@ Apparently VQ-VAEs are popular in pure RL work like [Dreamerv3](https://arxiv.or
 
 - [Multi-Game Decision Transformers](https://arxiv.org/abs/2205.15241) (2022) *TO READ*
 
-- [Hierarchical Reasoning Model](https://arxiv.org/pdf/2506.21734) (2025) *TO READ*
+- [Hierarchical Reasoning Model](https://arxiv.org/abs/2506.21734) (2025) *TO READ*
 
 - [Less is More: Recursive Reasoning with Tiny Networks](https://arxiv.org/abs/2510.04871) (2025) *TO READ*
 
@@ -266,13 +259,55 @@ Apparently VQ-VAEs are popular in pure RL work like [Dreamerv3](https://arxiv.or
 
 ---
 
+## Vision
+
+Oops all Transformers.
+
+- ✔️ [UniverSeg: Universal Medical Image Segmentation](https://arxiv.org/abs/2304.06131) (2023)
+
+I tried to get this to work for essentially months, to no avail.
+
+- [An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale](https://arxiv.org/abs/2010.11929) (2020) *TO READ*
+
+- [Rethinking and Improving Relative Position Encoding for Vision Transformer](https://arxiv.org/abs/2107.14222) (2021) *TO READ*
+
+- [DeepNet: Scaling Transformers to 1,000 Layers](https://arxiv.org/abs/2203.00555) (2022) *TO READ*
+
+---
+
+## Image Generation
+
+Image generation is just the coolest. Computers can draw!
+
+- [Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/abs/2103.00020) (2021) *TO READ*
+
+- [Denoising Diffusion Implicit Models](https://arxiv.org/abs/2010.02502) (2020) *TO READ*
+
+- [Classifier-Free Diffusion Guidance](https://arxiv.org/abs/2207.12598) (2022) *TO READ*
+
+- [Score-Based Generative Modeling through Stochastic Differential Equations](https://arxiv.org/abs/2011.13456) (2021) *TO READ*
+
+- [Hierarchical Text-Conditional Image Generation with CLIP Latents](https://cdn.openai.com/papers/dall-e-2.pdf) (2022) *TO READ*
+
+- [Scalable Diffusion Models with Transformers](https://arxiv.org/abs/2212.09748) (2023) *TO READ*
+
+- [Flow Matching for Generative Modeling](https://arxiv.org/abs/2210.02747) (2023) *TO READ*
+
+---
+
 ## Specific Models
+
+Sometimes you just gotta read about a cool model.
 
 - ✔️ [Gemma: Open Models Based on Gemini Research and Technology](https://arxiv.org/abs/2403.08295)
 - ✔️ [Gemma 2: Improving Open Language Models at a Practical Size](https://arxiv.org/abs/2408.00118)
 - ✔️ [Gemma 3 Technical Report](https://arxiv.org/abs/2503.19786)
 
 The Gemma series of models are a great place to learn about current architectures and practices for LLMs.
+
+- ✔️ [DINOv3](https://arxiv.org/abs/2508.10104) (2025)
+
+I have done a lot of work with DINOv3. I am nothing but impressed with its capabilities, and FAIR's dedication to open source intelligence. They deserve a massive shoutout for their work, effort, communication, and so on. Also the distillations alone? Come on.
 
 ---
 
@@ -297,6 +332,10 @@ The future is in our (really just ~500 people that aren't me) hands.
 
 This essay introduces a series of fundamental concepts in AI safety, namely instrumental convergence. Instrumental convergence is the idea that any significantly capable agent with almost any terminal goal would necessarily create certain sub-goals in its pursuit. These instrumental sub-goals include access to resources and self preservation. I never know how useful old AI Safety work is because of the transition away from RL-based systems, but it is a useful idea. I even wrote a blog post about it!
 
+- ✔️ [The Pain Axis: LLMs Represent Self-Directed Harm and Act to Relieve It](https://arxiv.org/abs/2609.16247v1) (2026)
+
+This study identifies a concept vector in LLMs for pain to the model itself. They show that this pain is closest to human cognitive pain, such as frusteration and worthlessness, as opposed to bodily pain. Furthermore, when increasing this pain signal, the models studied could identify when the signal was applied compared to when it was not, and similarly acted to reduce the pain in experiments where the model can press a button to stop it. The AI welfare question is fast approaching. I hope that these programs don't have to suffer like we do.
+
 - [From AGI to ASI](https://arxiv.org/abs/2606.12683v1) (2026) *TO READ*
 
 - [AI 2027](https://ai-2027.com/) (2025) *TO READ*
@@ -313,9 +352,9 @@ Neural networks are loosely (loosely) based on the brain. What about algorithms 
 
 An information-theoretic approach to understanding which components of an LLM are active for high-level general reasoning, like in math. It finds that the most synergistic components of an LLM (among attention heads) are in the middle of the network, where the beginning and ends do the housekeeping of basic feature recognition and de/tokenization. This is closely related to [David Ng's model surgery blog post](https://dnhkng.github.io/posts/rys/). Also David and I use the same website template!
 
-- [A Survey on Brain-Inspired Deep Learning via Predictive Coding](https://arxiv.org/pdf/2308.07870) (2025) *TO READ*
+- [A Survey on Brain-Inspired Deep Learning via Predictive Coding](https://arxiv.org/abs/2308.07870) (2025) *TO READ*
 
-- [Continuous Thought Machines](https://arxiv.org/pdf/2505.05522) (2025) *TO READ*
+- [Continuous Thought Machines](https://arxiv.org/abs/2505.05522) (2025) *TO READ*
 
 ---
 
@@ -339,6 +378,23 @@ A follow up to the above paper. It goes into more of the same, showing the rapid
 
 ---
 
+## Blog Posts
+
+So much of what there is to learn about modern AI is in blogs.
+
+- ✔️ [Leela Chess Zero Blog](https://lczero.org/blog/2024/02/transformer-progress/)
+
+It's really cool to see how far the OSS community has pushed AlphaZero strategies in chess. I also *love* the chess attention maps so much that I decided to go back to working on my 2048 bot.
+
+- ✔️ [LLM Neuroanatomy: How I Topped the LLM Leaderboard Without Changing a Single Weigh](https://dnhkng.github.io/posts/rys/)
+
+David Ng finds that you can just find chunks of layers in the middle of a large LLM, copy them, and improve performance. A great example of ``this shouldn't work" turning into ``why does this work". David's writing style also makes it a fast and entertaining read.
+
+- ✔️ [My Calculator is a Transformer](https://sinclairs.gitlab.io/blog/my-calculator-is-a-transformer/)
+
+Stephen Sinclair makes a functional calculator entirely within the weights of a transformer. I bet this was a great project in understanding how information flows through each component in the architecture. Really inspired by this post.
+
+
 ## Other resources
 
 Research papers are great, but there are many ways to get information on the concepts and pace of the field. 
@@ -351,13 +407,18 @@ This blog post is great for planning your next decoder-only transformer!
 
 This blog post is great for getting a quick understanding of algorithms like PO and PPO.
 
+- ✔️ [Even Superhuman Go AIs Have Surprising Failure Modes](https://www.alignmentforum.org/posts/DCL3MmMiPsuMxP45a/even-superhuman-go-ais-have-surprising-failure-modes) (2023)
+
+This must be a CNN thing. Insert the image of the dog in the shadow of a fence being identified as a tiger.
+
+- ✔️ [Leiden Declaration on Artificial Intelligence and Mathematics](https://leidendeclaration.ai/)
+
+It is a strange world we live in. I hope we don't lose our love for discovery as these things continue to improve.
+
 - [Epoch AI](https://epoch.ai/), especially their graph work like [this post](https://epoch.ai/data-insights/compute-trend-post-2010)
 
 - [Working with AI: Measuring the Applicability of Generative AI to Occupations](https://arxiv.org/abs/2507.07935)
 
-- [Leela Chess Zero Blog](https://lczero.org/blog/page/2/)
 
-- ✔️ [Even Superhuman Go AIs Have Surprising Failure Modes](https://www.alignmentforum.org/posts/DCL3MmMiPsuMxP45a/even-superhuman-go-ais-have-surprising-failure-modes) (2023)
 
-This must be a CNN thing. Insert the image of the dog in the shadow of a fence being identified as a tiger.
 
