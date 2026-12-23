@@ -126,13 +126,13 @@ class IntegerWeightLinear(nn.Linear):
 
 What is so cool with digit aware training on a `ReLU` only network is that we can scale the weights easily and keep the final behavior, as $\text{ReLU}(cx) = c\text{ReLU}(x)$ for scalar $c$. If we write our network as
 
-$$h = \text{ReLU}(W_1 x) + b_1$$
+$$h = \text{ReLU}(W_1 x + b_1)$$
 
 $$o = W_2 h + b_2,$$
 
 and all parameters $W_1, b_1, W_2, b_2$ have one significant decimal digit, then we can scale all weights by $c=10$
 
-$$\text{ReLU}(cW_1 x) + cb_1 = c\text{ReLU}(W_1 x) + cb_1 = ch$$
+$$\text{ReLU}(cW_1 x + cb_1) = c\text{ReLU}(W_1 x + b_1) = ch$$
 
 $$cW_2 ch + c^2 b_2 = c^2o.$$
 
@@ -151,7 +151,6 @@ Luckily for us, there are two interesting facts about tic tac toe that can help 
 - let $\text{decision}(x)$ being defined as:
 
 ```
-let optimal_cornr_found = False
 for _ in range(4):
   # if corner is legal
   if x[0] == 0:
@@ -160,7 +159,6 @@ for _ in range(4):
       return, play that corner
     x = rotate(x)
 
-let optimal_edge_found = False
 for _ in range(4):
   # if edge is legal
   if x[1] == 0:
@@ -169,12 +167,11 @@ for _ in range(4):
       return, play that corner
     x = rotate(x)
 
-if not optimal_cornr_found and not optimal_edge_found:
-  # if corner is legal
-  if x[4] == 0:
-    return, play the center
-  else:
-    return, play random legal move, guaranteed optimal
+# if center is legal
+if x[4] == 0:
+  return, play the center
+else:
+  return, play random legal move, guaranteed optimal
 ```
 
 This decision function swaps possibly more computation for smaller neural networks, requiring less memorization. This also affects the data we train on. 
