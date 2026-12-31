@@ -388,7 +388,7 @@ It's really cool to see how far the OSS community has pushed AlphaZero strategie
 
 - ✔️ [LLM Neuroanatomy: How I Topped the LLM Leaderboard Without Changing a Single Weigh](https://dnhkng.github.io/posts/rys/)
 
-David Ng finds that you can just find chunks of layers in the middle of a large LLM, copy them, and improve performance. A great example of ``this shouldn't work" turning into ``why does this work". David's writing style also makes it a fast and entertaining read.
+David Ng finds that you can just find chunks of layers in the middle of a large LLM, copy them, and improve performance. A great example of "this shouldn't work" turning into "why does this work". David's writing style also makes it a fast and entertaining read.
 
 - ✔️ [My Calculator is a Transformer](https://sinclairs.gitlab.io/blog/my-calculator-is-a-transformer/)
 
